@@ -1,0 +1,12 @@
+pluginManagement { includeBuild("node_modules/@react-native/gradle-plugin") }
+plugins { id("com.facebook.react.settings") }
+extensions.configure(com.facebook.react.ReactSettingsExtension){ ex ->
+    ex.autolinkLibrariesFromCommand(
+        ["node", "node_modules/react-native/cli.js", "config"],
+        file("."),
+        files("yarn.lock", "package-lock.json", "package.json", "react-native.config.js")
+    )
+}
+rootProject.name = 'ZapFile'
+include ':app'
+includeBuild('node_modules/@react-native/gradle-plugin')
